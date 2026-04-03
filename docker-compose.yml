@@ -1,0 +1,53 @@
+services:
+  # Anvil blockchain node (local development)
+  anvil:
+    image: ghcr.io/foundry-rs/foundry:latest
+    container_name: loan-anvil
+    ports:
+      - "8545:8545"
+    command: anvil --host 0.0.0.0 --port 8545 --deterministic
+    environment:
+      - ANVIL_IP_ADDR=0.0.0.0
+    networks:
+      - loan-network
+
+  # Contract deployer
+  deployer:
+    build: .
+    container_name: loan-deployer
+    depends_on:
+      anvil:
+        condition: service_started
+    environment:
+      - RPC_URL=http://anvil:8545
+      - NETWORK=anvil
+    volumes:
+      - ./deployments:/app/deployments
+    command: sh -c "sleep 10 && echo 'RPC_URL=' $RPC_URL && npx hardhat run scripts/deploy.ts --network anvil && sleep 100000"
+    networks:
+      - loan-network
+
+  # FastAPI backend
+  api:
+    build: .
+    container_name: loan-api
+    depends_on:
+      anvil:
+        condition: service_started
+    ports:
+      - "8000:8000"
+    environment:
+      - RPC_URL=http://anvil:8545
+      - CONTRACT_ADDRESS=0x5FbDB2315678afecb367f032d93F642f64180aa3
+      - PRIVATE_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+    volumes:
+      - ./web3_integration.py:/app/web3_integration.py
+      - ./main.py:/app/main.py
+    networks:
+      - loan-network
+
+networks:
+  loan-network:
+    driver: bridge

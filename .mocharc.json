@@ -1,0 +1,7 @@
+{
+  "require": "hardhat/register",
+  "extension": ["ts"],
+  "spec": "test/**/*.test.ts",
+  "watch-files": ["contracts/**/*.sol", "test/**/*.ts"],
+  "timeout": 200000
+}
