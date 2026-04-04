@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0A1628;--navy2:#0D1F3C;--navy3:#122448;
+  --blue:#1A56DB;--blue2:#3B82F6;--blue3:#93C5FD;
+  --teal:#0D9488;--teal2:#2DD4BF;--teal3:#99F6E4;
+  --amber:#D97706;--amber2:#F59E0B;--amber3:#FCD34D;
+  --green:#059669;--green2:#10B981;--green3:#6EE7B7;
+  --red:#DC2626;--red2:#EF4444;--red3:#FCA5A5;
+  --purple:#7C3AED;--purple2:#8B5CF6;--purple3:#C4B5FD;
+  --coral:#E11D48;--coral2:#FB7185;
+  --gray:#374151;--gray2:#6B7280;--gray3:#D1D5DB;--gray4:#F3F4F6;
+  --border:rgba(255,255,255,0.08);
+  --border2:rgba(255,255,255,0.15);
+  --text:rgba(255,255,255,0.92);
+  --text2:rgba(255,255,255,0.6);
+  --text3:rgba(255,255,255,0.35);
+  --card:#0D1F3C;--card2:#122448;
+  --ff:'IBM Plex Sans',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+body{background:var(--navy);color:var(--text);font-family:var(--ff);font-size:14px;line-height:1.6;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px}
+
+/* Header */
+.hdr{border-bottom:1px solid var(--border2);padding-bottom:20px;margin-bottom:28px}
+.hdr-title{font-size:22px;font-weight:600;letter-spacing:-0.3px;color:var(--blue3);font-family:var(--mono)}
+.hdr-sub{font-size:13px;color:var(--text2);margin-top:4px}
+.hdr-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;font-family:var(--mono);letter-spacing:0.3px}
+.badge-blue{background:rgba(59,130,246,0.15);color:var(--blue3);border:1px solid rgba(59,130,246,0.3)}
+.badge-teal{background:rgba(13,148,136,0.15);color:var(--teal3);border:1px solid rgba(13,148,136,0.3)}
+.badge-amber{background:rgba(217,119,6,0.15);color:var(--amber3);border:1px solid rgba(217,119,6,0.3)}
+.badge-purple{background:rgba(124,58,237,0.15);color:var(--purple3);border:1px solid rgba(124,58,237,0.3)}
+.badge-green{background:rgba(5,150,105,0.15);color:var(--green3);border:1px solid rgba(5,150,105,0.3)}
+.badge-red{background:rgba(220,38,38,0.15);color:var(--red3);border:1px solid rgba(220,38,38,0.3)}
+
+/* Nav tabs */
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:28px;background:var(--card);padding:4px;border-radius:10px;border:1px solid var(--border)}
+.nav-btn{font-size:12px;font-weight:500;padding:7px 14px;border-radius:7px;border:none;background:transparent;color:var(--text2);cursor:pointer;transition:all .2s;font-family:var(--ff);white-space:nowrap}
+.nav-btn:hover{color:var(--text);background:rgba(255,255,255,0.05)}
+.nav-btn.active{background:var(--blue);color:#fff}
+
+/* Sections */
+.section{display:none}.section.active{display:block}
+h2{font-size:16px;font-weight:600;color:var(--blue3);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);font-family:var(--mono)}
+h3{font-size:14px;font-weight:500;color:var(--teal3);margin-bottom:10px;margin-top:18px}
+p{color:var(--text2);font-size:13px;margin-bottom:10px;line-height:1.7}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.card-blue{border-color:rgba(59,130,246,0.3);background:rgba(26,86,219,0.08)}
+.card-teal{border-color:rgba(13,148,136,0.3);background:rgba(13,148,136,0.08)}
+.card-amber{border-color:rgba(217,119,6,0.3);background:rgba(217,119,6,0.08)}
+.card-purple{border-color:rgba(124,58,237,0.3);background:rgba(124,58,237,0.08)}
+.card-green{border-color:rgba(5,150,105,0.3);background:rgba(5,150,105,0.08)}
+.card-red{border-color:rgba(220,38,38,0.3);background:rgba(220,38,38,0.08)}
+
+/* Grid */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* Layers */
+.layer{border:1px solid var(--border2);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.layer-hdr{padding:10px 16px;font-size:12px;font-weight:600;letter-spacing:0.5px;font-family:var(--mono);display:flex;align-items:center;gap:8px}
+.layer-body{padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-size:11px;padding:5px 12px;border-radius:6px;font-family:var(--mono);font-weight:500;border:1px solid transparent}
+.chip-blue{background:rgba(59,130,246,0.12);color:var(--blue3);border-color:rgba(59,130,246,0.25)}
+.chip-teal{background:rgba(13,148,136,0.12);color:var(--teal3);border-color:rgba(13,148,136,0.25)}
+.chip-amber{background:rgba(217,119,6,0.12);color:var(--amber3);border-color:rgba(217,119,6,0.25)}
+.chip-purple{background:rgba(124,58,237,0.12);color:var(--purple3);border-color:rgba(124,58,237,0.25)}
+.chip-green{background:rgba(5,150,105,0.12);color:var(--green3);border-color:rgba(5,150,105,0.25)}
+.chip-gray{background:rgba(107,114,128,0.12);color:var(--gray3);border-color:rgba(107,114,128,0.25)}
+.chip-red{background:rgba(220,38,38,0.12);color:var(--red3);border-color:rgba(220,38,38,0.25)}
+
+/* Dot */
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-blue{background:var(--blue2)}.dot-teal{background:var(--teal2)}.dot-amber{background:var(--amber2)}
+.dot-purple{background:var(--purple2)}.dot-green{background:var(--green2)}.dot-red{background:var(--red2)}
+.dot-gray{background:var(--gray2)}
+
+/* Compare table */
+.cmp{width:100%;border-collapse:collapse;font-size:12px}
+.cmp th{text-align:left;padding:8px 12px;color:var(--text2);font-weight:500;border-bottom:1px solid var(--border2);background:var(--card2)}
+.cmp td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text2)}
+.cmp tr:last-child td{border-bottom:none}
+.cmp td:first-child{color:var(--text);font-weight:500;font-family:var(--mono);font-size:11px;white-space:nowrap}
+.ok{color:var(--green2)}.warn{color:var(--amber2)}.no{color:var(--red2)}
+
+/* NFR grid */
+.nfr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.nfr{grid-template-columns:1fr}}
+.nfr-item{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:13px 14px}
+.nfr-title{font-size:12px;font-weight:600;font-family:var(--mono);margin-bottom:8px}
+.nfr-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:5px}
+.nfr-row span{font-size:12px;color:var(--text2);line-height:1.5}
+
+/* Divider */
+.divider{border:none;border-top:1px solid var(--border);margin:20px 0}
+
+/* Stack table */
+.stk{width:100%;border-collapse:collapse;font-size:12px}
+.stk th{text-align:left;padding:7px 12px;color:var(--blue3);font-weight:600;font-family:var(--mono);font-size:11px;border-bottom:1px solid var(--border2);letter-spacing:0.5px}
+.stk td{padding:7px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
+.stk td:first-child{font-weight:500;color:var(--text);white-space:nowrap}
+.stk tr:last-child td{border-bottom:none}
+
+/* Timeline */
+.tl{position:relative;padding-left:24px}
+.tl::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--border2)}
+.tl-item{position:relative;margin-bottom:20px}
+.tl-item::before{content:'';position:absolute;left:-20px;top:6px;width:9px;height:9px;border-radius:50%;border:2px solid}
+.tl-blue::before{background:rgba(59,130,246,0.3);border-color:var(--blue2)}
+.tl-teal::before{background:rgba(13,148,136,0.3);border-color:var(--teal2)}
+.tl-amber::before{background:rgba(217,119,6,0.3);border-color:var(--amber2)}
+.tl-purple::before{background:rgba(124,58,237,0.3);border-color:var(--purple2)}
+.tl-green::before{background:rgba(5,150,105,0.3);border-color:var(--green2)}
+.tl-red::before{background:rgba(220,38,38,0.3);border-color:var(--red2)}
+.tl-label{font-size:12px;font-weight:600;font-family:var(--mono);margin-bottom:4px}
+.tl-blue .tl-label{color:var(--blue3)}
+.tl-teal .tl-label{color:var(--teal3)}
+.tl-amber .tl-label{color:var(--amber3)}
+.tl-purple .tl-label{color:var(--purple3)}
+.tl-green .tl-label{color:var(--green3)}
+.tl-red .tl-label{color:var(--red3)}
+
+/* SVG diagrams */
+.diagram-wrap{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;margin-bottom:16px}
+.diagram-title{font-size:11px;font-weight:600;font-family:var(--mono);color:var(--text3);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:14px}
+svg text{font-family:'IBM Plex Sans',sans-serif}
+
+/* Scrollable */
+.scroll-x{overflow-x:auto}
+
+/* Req rows */
+.req{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.req-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+.req-text{font-size:13px;color:var(--text2)}
+.req-text strong{color:var(--text);font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <div class="hdr-title">// blockchain banking platform — enterprise architecture</div>
+  <div class="hdr-sub">Production-grade blueprint: Hyperledger Besu · Solidity · Foundry · Python/Node backend</div>
+  <div class="hdr-badges">
+    <span class="badge badge-blue">Hyperledger Besu</span>
+    <span class="badge badge-teal">Solidity Smart Contracts</span>
+    <span class="badge badge-amber">Foundry + Hardhat</span>
+    <span class="badge badge-purple">EVM-compatible</span>
+    <span class="badge badge-green">Enterprise Grade</span>
+    <span class="badge badge-red">RBAC + Compliance</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="show('overview')">System Overview</button>
+  <button class="nav-btn" onclick="show('contracts')">Smart Contracts</button>
+  <button class="nav-btn" onclick="show('data')">On/Off-Chain Data</button>
+  <button class="nav-btn" onclick="show('lifecycle')">Tx Lifecycle</button>
+  <button class="nav-btn" onclick="show('backend')">Backend Services</button>
+  <button class="nav-btn" onclick="show('security')">Security & NFRs</button>
+  <button class="nav-btn" onclick="show('stack')">Tech Stack</button>
+  <button class="nav-btn" onclick="show('compare')">MVP vs Future</button>
+</nav>
+
+<!-- ═══════════════════════════════════════ OVERVIEW ═══════════════════════════════════════ -->
+<div id="s-overview" class="section active">
+<h2>01 — system architecture overview</h2>
+<p>End-to-end layered architecture showing all major system boundaries from client applications through the Hyperledger Besu network.</p>
+
+<div class="diagram-wrap scroll-x">
+<div class="diagram-title">Full System Architecture — Layer View</div>
+<svg width="100%" viewBox="0 0 1000 720" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<!-- Layer 1: Clients -->
+<rect x="20" y="20" width="960" height="80" rx="8" fill="rgba(59,130,246,0.06)" stroke="rgba(59,130,246,0.3)" stroke-width="0.5"/>
+<text x="30" y="40" fill="rgba(147,197,253,0.7)" font-size="9" font-weight="600" letter-spacing="1" font-family="IBM Plex Mono">CLIENT LAYER</text>
+<rect x="60" y="50" width="130" height="38" rx="6" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.4)" stroke-width="0.5"/>
+<text x="125" y="68" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="500">Web Portal</text>
+<text x="125" y="82" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="10">React / Angular</text>
+<rect x="220" y="50" width="130" height="38" rx="6" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.4)" stroke-width="0.5"/>
+<text x="285" y="68" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="500">Mobile App</text>
+<text x="285" y="82" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="10">iOS / Android</text>
+<rect x="380" y="50" width="140" height="38" rx="6" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.4)" stroke-width="0.5"/>
+<text x="450" y="68" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="500">Bank Admin UI</text>
+<text x="450" y="82" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="10">Internal dashboard</text>
+<rect x="550" y="50" width="150" height="38" rx="6" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.4)" stroke-width="0.5"/>
+<text x="625" y="68" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="500">Partner APIs</text>
+<text x="625" y="82" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="10">KYC / Payment / Reporting</text>
+<rect x="730" y="50" width="140" height="38" rx="6" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.4)" stroke-width="0.5"/>
+<text x="800" y="68" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="500">Regulatory Feed</text>
+<text x="800" y="82" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="10">Compliance / Audit</text>
+
+<!-- Layer 2: API Gateway -->
+<rect x="20" y="120" width="960" height="64" rx="8" fill="rgba(124,58,237,0.06)" stroke="rgba(124,58,237,0.3)" stroke-width="0.5"/>
+<text x="30" y="138" fill="rgba(196,181,253,0.7)" font-size="9" font-weight="600" letter-spacing="1" font-family="IBM Plex Mono">API GATEWAY + SECURITY</text>
+<rect x="60" y="144" width="180" height="30" rx="5" fill="rgba(124,58,237,0.15)" stroke="rgba(124,58,237,0.4)" stroke-width="0.5"/>
+<text x="150" y="163" text-anchor="middle" fill="#C4B5FD" font-size="11" font-weight="500">Kong / AWS API GW</text>
+<rect x="280" y="144" width="160" height="30" rx="5" fill="rgba(124,58,237,0.15)" stroke="rgba(124,58,237,0.4)" stroke-width="0.5"/>
+<text x="360" y="163" text-anchor="middle" fill="#C4B5FD" font-size="11" font-weight="500">JWT + OAuth2 Auth</text>
+<rect x="480" y="144" width="160" height="30" rx="5" fill="rgba(124,58,237,0.15)" stroke="rgba(124,58,237,0.4)" stroke-width="0.5"/>
+<text x="560" y="163" text-anchor="middle" fill="#C4B5FD" font-size="11" font-weight="500">Rate Limiting + WAF</text>
+<rect x="680" y="144" width="180" height="30" rx="5" fill="rgba(124,58,237,0.15)" stroke="rgba(124,58,237,0.4)" stroke-width="0.5"/>
+<text x="770" y="163" text-anchor="middle" fill="#C4B5FD" font-size="11" font-weight="500">TLS 1.3 + mTLS</text>
+
+<!-- Layer 3: Backend Services -->
+<rect x="20" y="204" width="960" height="130" rx="8" fill="rgba(13,148,136,0.06)" stroke="rgba(13,148,136,0.3)" stroke-width="0.5"/>
+<text x="30" y="222" fill="rgba(153,246,228,0.7)" font-size="9" font-weight="600" letter-spacing="1" font-family="IBM Plex Mono">BACKEND MICROSERVICES</text>
+<!-- service boxes row 1 -->
+<rect x="40" y="228" width="130" height="44" rx="6" fill="rgba(13,148,136,0.15)" stroke="rgba(13,148,136,0.4)" stroke-width="0.5"/>
+<text x="105" y="246" text-anchor="middle" fill="#99F6E4" font-size="11" font-weight="500">Account Svc</text>
+<text x="105" y="260" text-anchor="middle" fill="rgba(153,246,228,0.6)" font-size="9">CRUD + KYC</text>
+<rect x="190" y="228" width="130" height="44" rx="6" fill="rgba(13,148,136,0.15)" stroke="rgba(13,148,136,0.4)" stroke-width="0.5"/>
+<text x="255" y="246" text-anchor="middle" fill="#99F6E4" font-size="11" font-weight="500">Loan Service</text>
+<text x="255" y="260" text-anchor="middle" fill="rgba(153,246,228,0.6)" font-size="9">Origination + scoring</text>
+<rect x="340" y="228" width="130" height="44" rx="6" fill="rgba(13,148,136,0.15)" stroke="rgba(13,148,136,0.4)" stroke-width="0.5"/>
+<text x="405" y="246" text-anchor="middle" fill="#99F6E4" font-size="11" font-weight="500">Credit Line Svc</text>
+<text x="405" y="260" text-anchor="middle" fill="rgba(153,246,228,0.6)" font-size=9>Limits + drawdowns</text>
+<rect x="490" y="228" width="130" height="44" rx="6" fill="rgba(13,148,136,0.15)" stroke="rgba(13,148,136,0.4)" stroke-width="0.5"/>
+<text x="555" y="246" text-anchor="middle" fill="#99F6E4" font-size="11" font-weight="500">Payment Svc</text>
+<text x="555" y="260" text-anchor="middle" fill="rgba(153,246,228,0.6)" font-size="9">Transfers + settlement</text>
+<rect x="640" y="228" width="140" height="44" rx="6" fill="rgba(13,148,136,0.15)" stroke="rgba(13,148,136,0.4)" stroke-width="0.5"/>
+<text x="710" y="246" text-anchor="middle" fill="#99F6E4" font-size="11" font-weight="500">Notification Svc</text>
+<text x="710" y="260" text-anchor="middle" fill="rgba(153,246,228,0.6)" font-size="9">Events + alerts</text>
+<rect x="800" y="228" width="150" height="44" rx="6" fill="rgba(13,148,136,0.15)" stroke="rgba(13,148,136,0.4)" stroke-width="0.5"/>
+<text x="875" y="246" text-anchor="middle" fill="#99F6E4" font-size="11" font-weight="500">Compliance Svc</text>
+<text x="875" y="260" text-anchor="middle" fill="rgba(153,246,228,0.6)" font-size="9">AML + reporting</text>
+<!-- row 2: blockchain bridge -->
+<rect x="40" y="282" width="260" height="38" rx="5" fill="rgba(217,119,6,0.1)" stroke="rgba(217,119,6,0.35)" stroke-width="0.5"/>
+<text x="170" y="299" text-anchor="middle" fill="#FCD34D" font-size="11" font-weight="500">Blockchain Bridge / Event Listener</text>
+<text x="170" y="313" text-anchor="middle" fill="rgba(252,211,77,0.6)" font-size="9">web3.py · ethers.js · Kafka consumers</text>
+<rect x="320" y="282" width="220" height="38" rx="5" fill="rgba(217,119,6,0.1)" stroke="rgba(217,119,6,0.35)" stroke-width="0.5"/>
+<text x="430" y="299" text-anchor="middle" fill="#FCD34D" font-size="11" font-weight="500">Transaction Orchestrator</text>
+<text x="430" y="313" text-anchor="middle" fill="rgba(252,211,77,0.6)" font-size="9">Saga pattern · compensation logic</text>
+<rect x="560" y="282" width="180" height="38" rx="5" fill="rgba(217,119,6,0.1)" stroke="rgba(217,119,6,0.35)" stroke-width="0.5"/>
+<text x="650" y="299" text-anchor="middle" fill="#FCD34D" font-size="11" font-weight="500">Key Management Svc</text>
+<text x="650" y="313" text-anchor="middle" fill="rgba(252,211,77,0.6)" font-size="9">HashiCorp Vault + HSM</text>
+<rect x="760" y="282" width="190" height="38" rx="5" fill="rgba(217,119,6,0.1)" stroke="rgba(217,119,6,0.35)" stroke-width="0.5"/>
+<text x="855" y="299" text-anchor="middle" fill="#FCD34D" font-size="11" font-weight="500">Risk + Scoring Engine</text>
+<text x="855" y="313" text-anchor="middle" fill="rgba(252,211,77,0.6)" font-size="9">ML models · credit scoring</text>
+
+<!-- Layer 4: Message Bus -->
+<rect x="20" y="354" width="960" height="44" rx="8" fill="rgba(217,119,6,0.05)" stroke="rgba(217,119,6,0.25)" stroke-width="0.5"/>
+<text x="30" y="372" fill="rgba(252,211,77,0.7)" font-size="9" font-weight="600" letter-spacing="1" font-family="IBM Plex Mono">EVENT BUS</text>
+<rect x="100" y="362" width="120" height="26" rx="4" fill="rgba(217,119,6,0.12)" stroke="rgba(217,119,6,0.3)" stroke-width="0.5"/>
+<text x="160" y="379" text-anchor="middle" fill="#FCD34D" font-size="10" font-weight="500">Apache Kafka</text>
+<rect x="250" y="362" width="140" height="26" rx="4" fill="rgba(217,119,6,0.12)" stroke="rgba(217,119,6,0.3)" stroke-width="0.5"/>
+<text x="320" y="379" text-anchor="middle" fill="#FCD34D" font-size="10" font-weight="500">Redis Pub/Sub</text>
+<rect x="420" y="362" width="160" height="26" rx="4" fill="rgba(217,119,6,0.12)" stroke="rgba(217,119,6,0.3)" stroke-width="0.5"/>
+<text x="500" y="379" text-anchor="middle" fill="#FCD34D" font-size="10" font-weight="500">Chain Event Indexer</text>
+<rect x="610" y="362" width="200" height="26" rx="4" fill="rgba(217,119,6,0.12)" stroke="rgba(217,119,6,0.3)" stroke-width="0.5"/>
+<text x="710" y="379" text-anchor="middle" fill="#FCD34D" font-size="10" font-weight="500">The Graph (subgraph indexer)</text>
+
+<!-- Layer 5: Data -->
+<rect x="20" y="418" width="960" height="86" rx="8" fill="rgba(5,150,105,0.06)" stroke="rgba(5,150,105,0.25)" stroke-width="0.5"/>
+<text x="30" y="436" fill="rgba(110,231,183,0.7)" font-size="9" font-weight="600" letter-spacing="1" font-family="IBM Plex Mono">DATA PERSISTENCE</text>
+<rect x="40" y="442" width="160" height="50" rx="6" fill="rgba(5,150,105,0.12)" stroke="rgba(5,150,105,0.3)" stroke-width="0.5"/>
+<text x="120" y="461" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="500">PostgreSQL</text>
+<text x="120" y="476" text-anchor="middle" fill="rgba(110,231,183,0.6)" font-size="9">Accounts, Loans PII</text>
+<text x="120" y="487" text-anchor="middle" fill="rgba(110,231,183,0.5)" font-size="9">off-chain state</text>
+<rect x="220" y="442" width="160" height="50" rx="6" fill="rgba(5,150,105,0.12)" stroke="rgba(5,150,105,0.3)" stroke-width="0.5"/>
+<text x="300" y="461" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="500">MongoDB</text>
+<text x="300" y="476" text-anchor="middle" fill="rgba(110,231,183,0.6)" font-size="9">Tx records, docs</text>
+<text x="300" y="487" text-anchor="middle" fill="rgba(110,231,183,0.5)" font-size="9">audit trails</text>
+<rect x="400" y="442" width="160" height="50" rx="6" fill="rgba(5,150,105,0.12)" stroke="rgba(5,150,105,0.3)" stroke-width="0.5"/>
+<text x="480" y="461" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="500">Redis Cache</text>
+<text x="480" y="476" text-anchor="middle" fill="rgba(110,231,183,0.6)" font-size="9">Sessions, balances</text>
+<text x="480" y="487" text-anchor="middle" fill="rgba(110,231,183,0.5)" font-size="9">rate limits</text>
+<rect x="580" y="442" width="180" height="50" rx="6" fill="rgba(5,150,105,0.12)" stroke="rgba(5,150,105,0.3)" stroke-width="0.5"/>
+<text x="670" y="461" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="500">ClickHouse / BigQuery</text>
+<text x="670" y="476" text-anchor="middle" fill="rgba(110,231,183,0.6)" font-size="9">Analytics, reporting</text>
+<text x="670" y="487" text-anchor="middle" fill="rgba(110,231,183,0.5)" font-size="9">regulatory data warehouse</text>
+<rect x="780" y="442" width="180" height="50" rx="6" fill="rgba(5,150,105,0.12)" stroke="rgba(5,150,105,0.3)" stroke-width="0.5"/>
+<text x="870" y="461" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="500">HashiCorp Vault</text>
+<text x="870" y="476" text-anchor="middle" fill="rgba(110,231,183,0.6)" font-size="9">Keys, secrets</text>
+<text x="870" y="487" text-anchor="middle" fill="rgba(110,231,183,0.5)" font-size="9">HSM integration</text>
+
+<!-- Layer 6: Blockchain -->
+<rect x="20" y="524" width="960" height="180" rx="8" fill="rgba(59,130,246,0.04)" stroke="rgba(59,130,246,0.2)" stroke-width="0.5"/>
+<text x="30" y="543" fill="rgba(147,197,253,0.7)" font-size="9" font-weight="600" letter-spacing="1" font-family="IBM Plex Mono">HYPERLEDGER BESU — EVM NETWORK</text>
+<!-- Smart contracts row -->
+<rect x="40" y="550" width="140" height="50" rx="6" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.35)" stroke-width="0.5"/>
+<text x="110" y="569" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="500">AccountRegistry</text>
+<text x="110" y="583" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">UUPS upgradeable</text>
+<text x="110" y="594" text-anchor="middle" fill="rgba(147,197,253,0.5)" font-size="9">account state + RBAC</text>
+<rect x="200" y="550" width="140" height="50" rx="6" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.35)" stroke-width="0.5"/>
+<text x="270" y="569" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="500">LoanManager</text>
+<text x="270" y="583" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">Origination + lifecycle</text>
+<text x="270" y="594" text-anchor="middle" fill="rgba(147,197,253,0.5)" font-size="9">repayment schedule</text>
+<rect x="360" y="550" width="150" height="50" rx="6" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.35)" stroke-width="0.5"/>
+<text x="435" y="569" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="500">CreditLineVault</text>
+<text x="435" y="583" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">Limits + drawdowns</text>
+<text x="435" y="594" text-anchor="middle" fill="rgba(147,197,253,0.5)" font-size="9">on-chain credit state</text>
+<rect x="530" y="550" width="150" height="50" rx="6" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.35)" stroke-width="0.5"/>
+<text x="605" y="569" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="500">BalanceLedger</text>
+<text x="605" y="583" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">ERC-20 like balances</text>
+<text x="605" y="594" text-anchor="middle" fill="rgba(147,197,253,0.5)" font-size="9">mint / burn / transfer</text>
+<rect x="700" y="550" width="140" height="50" rx="6" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.35)" stroke-width="0.5"/>
+<text x="770" y="569" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="500">AccessControl</text>
+<text x="770" y="583" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">OpenZeppelin RBAC</text>
+<text x="770" y="594" text-anchor="middle" fill="rgba(147,197,253,0.5)" font-size="9">role assignments</text>
+<rect x="860" y="550" width="100" height="50" rx="6" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.35)" stroke-width="0.5"/>
+<text x="910" y="569" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="500">Proxy</text>
+<text x="910" y="583" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">ERC-1967</text>
+<text x="910" y="594" text-anchor="middle" fill="rgba(147,197,253,0.5)" font-size="9">Transparent</text>
+
+<!-- Besu nodes -->
+<rect x="40" y="614" width="920" height="78" rx="6" fill="rgba(59,130,246,0.05)" stroke="rgba(59,130,246,0.15)" stroke-width="0.5"/>
+<text x="50" y="632" fill="rgba(147,197,253,0.6)" font-size="9" font-family="IBM Plex Mono">BESU NODES (IBFT 2.0 / QBFT consensus)</text>
+<rect x="60" y="638" width="160" height="42" rx="5" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.25)" stroke-width="0.5"/>
+<text x="140" y="658" text-anchor="middle" fill="rgba(147,197,253,0.8)" font-size="10">Validator Node 1</text>
+<text x="140" y="672" text-anchor="middle" fill="rgba(147,197,253,0.5)" font-size="9">JSON-RPC + WS</text>
+<rect x="240" y="638" width="160" height="42" rx="5" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.25)" stroke-width="0.5"/>
+<text x="320" y="658" text-anchor="middle" fill="rgba(147,197,253,0.8)" font-size="10">Validator Node 2</text>
+<text x="320" y="672" text-anchor="middle" fill="rgba(147,197,253,0.5)" font-size="9">JSON-RPC + WS</text>
+<rect x="420" y="638" width="160" height="42" rx="5" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.25)" stroke-width="0.5"/>
+<text x="500" y="658" text-anchor="middle" fill="rgba(147,197,253,0.8)" font-size="10">Validator Node 3</text>
+<text x="500" y="672" text-anchor="middle" fill="rgba(147,197,253,0.5)" font-size="9">JSON-RPC + WS</text>
+<rect x="600" y="638" width="160" height="42" rx="5" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.25)" stroke-width="0.5"/>
+<text x="680" y="658" text-anchor="middle" fill="rgba(147,197,253,0.8)" font-size="10">Validator Node 4</text>
+<text x="680" y="672" text-anchor="middle" fill="rgba(147,197,253,0.5)" font-size="9">JSON-RPC + WS</text>
+<rect x="780" y="638" width="160" height="42" rx="5" fill="rgba(13,148,136,0.1)" stroke="rgba(13,148,136,0.25)" stroke-width="0.5"/>
+<text x="860" y="658" text-anchor="middle" fill="rgba(153,246,228,0.8)" font-size="10">Archive / RPC Node</text>
+<text x="860" y="672" text-anchor="middle" fill="rgba(153,246,228,0.5)" font-size="9">GraphQL + historical</text>
+
+<!-- vertical arrows between layers -->
+<line x1="500" y1="100" x2="500" y2="118" stroke="rgba(124,58,237,0.5)" stroke-width="0.5" marker-end="url(#arr)"/>
+<line x1="500" y1="184" x2="500" y2="202" stroke="rgba(13,148,136,0.5)" stroke-width="0.5" marker-end="url(#arr)"/>
+<line x1="500" y1="334" x2="500" y2="352" stroke="rgba(217,119,6,0.5)" stroke-width="0.5" marker-end="url(#arr)"/>
+<line x1="500" y1="398" x2="500" y2="416" stroke="rgba(5,150,105,0.5)" stroke-width="0.5" marker-end="url(#arr)"/>
+<line x1="500" y1="504" x2="500" y2="522" stroke="rgba(59,130,246,0.5)" stroke-width="0.5" marker-end="url(#arr)"/>
+</svg>
+</div>
+
+<div class="grid2">
+  <div class="card card-blue">
+    <h3>Consensus: IBFT 2.0 / QBFT</h3>
+    <p>Hyperledger Besu uses Byzantine Fault Tolerant consensus, providing deterministic finality with no probabilistic confirmation risk. Ideal for financial settlement where transaction irreversibility must be guaranteed at block time.</p>
+  </div>
+  <div class="card card-teal">
+    <h3>Permissioned Network</h3>
+    <p>Node and account permissioning via Besu's built-in permissioning contracts. Only authorized nodes participate in consensus. Account-level permissions restrict who may call sensitive contract functions.</p>
+  </div>
+  <div class="card card-amber">
+    <h3>Privacy Groups (Optional)</h3>
+    <p>Tessera integration enables private transactions visible only to designated parties — useful for multi-bank consortiums where inter-bank settlements must remain confidential from other network participants.</p>
+  </div>
+  <div class="card card-purple">
+    <h3>EVM Compatibility</h3>
+    <p>Full EVM compatibility allows use of the entire Solidity/Foundry toolchain, OpenZeppelin libraries, and standard ABI encoding. No vendor lock-in — contracts are portable to any EVM chain.</p>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ CONTRACTS ═══════════════════════════════════════ -->
+<div id="s-contracts" class="section">
+<h2>02 — smart contract architecture</h2>
+<p>Modular, upgradeable contract system using OpenZeppelin's UUPS proxy pattern. All contracts inherit from a shared access control base.</p>
+
+<div class="diagram-wrap scroll-x">
+<div class="diagram-title">Smart Contract Interaction Flow</div>
+<svg width="100%" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<!-- Proxy Layer -->
+<rect x="20" y="20" width="960" height="50" rx="8" fill="rgba(124,58,237,0.07)" stroke="rgba(124,58,237,0.25)" stroke-width="0.5"/>
+<text x="30" y="38" fill="rgba(196,181,253,0.6)" font-size="9" font-weight="600" letter-spacing="1" font-family="IBM Plex Mono">PROXY LAYER — ERC-1967 TRANSPARENT PROXIES</text>
+<rect x="80" y="40" width="160" height="22" rx="4" fill="rgba(124,58,237,0.15)" stroke="rgba(124,58,237,0.35)" stroke-width="0.5"/>
+<text x="160" y="55" text-anchor="middle" fill="#C4B5FD" font-size="10">AccountProxy</text>
+<rect x="280" y="40" width="150" height="22" rx="4" fill="rgba(124,58,237,0.15)" stroke="rgba(124,58,237,0.35)" stroke-width="0.5"/>
+<text x="355" y="55" text-anchor="middle" fill="#C4B5FD" font-size="10">LoanProxy</text>
+<rect x="470" y="40" width="160" height="22" rx="4" fill="rgba(124,58,237,0.15)" stroke="rgba(124,58,237,0.35)" stroke-width="0.5"/>
+<text x="550" y="55" text-anchor="middle" fill="#C4B5FD" font-size="10">CreditLineProxy</text>
+<rect x="670" y="40" width="160" height="22" rx="4" fill="rgba(124,58,237,0.15)" stroke="rgba(124,58,237,0.35)" stroke-width="0.5"/>
+<text x="750" y="55" text-anchor="middle" fill="#C4B5FD" font-size="10">LedgerProxy</text>
+
+<!-- Base contracts -->
+<rect x="380" y="100" width="240" height="50" rx="8" fill="rgba(220,38,38,0.1)" stroke="rgba(220,38,38,0.35)" stroke-width="0.5"/>
+<text x="500" y="120" text-anchor="middle" fill="#FCA5A5" font-size="12" font-weight="600" font-family="IBM Plex Mono">BankAccessControl</text>
+<text x="500" y="136" text-anchor="middle" fill="rgba(252,165,165,0.6)" font-size="10">OpenZeppelin AccessControlUpgradeable</text>
+<text x="500" y="148" text-anchor="middle" fill="rgba(252,165,165,0.5)" font-size="9">ADMIN · LOAN_OFFICER · COMPLIANCE · AUDITOR roles</text>
+
+<!-- Core contracts row -->
+<!-- AccountRegistry -->
+<rect x="20" y="200" width="200" height="100" rx="8" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.35)" stroke-width="0.5"/>
+<text x="120" y="222" text-anchor="middle" fill="#93C5FD" font-size="12" font-weight="600" font-family="IBM Plex Mono">AccountRegistry</text>
+<text x="120" y="238" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">createAccount(owner, type)</text>
+<text x="120" y="251" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">freezeAccount(id)</text>
+<text x="120" y="264" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">kycHash → bytes32</text>
+<text x="120" y="277" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">accountState → enum</text>
+<text x="120" y="290" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">emit AccountCreated()</text>
+
+<!-- LoanManager -->
+<rect x="250" y="200" width="200" height="100" rx="8" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.35)" stroke-width="0.5"/>
+<text x="350" y="222" text-anchor="middle" fill="#93C5FD" font-size="12" font-weight="600" font-family="IBM Plex Mono">LoanManager</text>
+<text x="350" y="238" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">issueLoan(account, amt, rate)</text>
+<text x="350" y="251" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">recordRepayment(loanId)</text>
+<text x="350" y="264" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">liquidate(loanId)</text>
+<text x="350" y="277" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">loanStates → mapping</text>
+<text x="350" y="290" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">emit LoanIssued()</text>
+
+<!-- CreditLineVault -->
+<rect x="480" y="200" width="210" height="100" rx="8" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.35)" stroke-width="0.5"/>
+<text x="585" y="222" text-anchor="middle" fill="#93C5FD" font-size="12" font-weight="600" font-family="IBM Plex Mono">CreditLineVault</text>
+<text x="585" y="238" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">setLimit(account, limit)</text>
+<text x="585" y="251" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">drawdown(account, amt)</text>
+<text x="585" y="264" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">repay(account, amt)</text>
+<text x="585" y="277" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">utilizationRate() view</text>
+<text x="585" y="290" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">emit DrawdownExecuted()</text>
+
+<!-- BalanceLedger -->
+<rect x="720" y="200" width="200" height="100" rx="8" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.35)" stroke-width="0.5"/>
+<text x="820" y="222" text-anchor="middle" fill="#93C5FD" font-size="12" font-weight="600" font-family="IBM Plex Mono">BalanceLedger</text>
+<text x="820" y="238" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">credit(account, amt)</text>
+<text x="820" y="251" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">debit(account, amt)</text>
+<text x="820" y="264" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">transfer(from, to, amt)</text>
+<text x="820" y="277" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">balanceOf() view</text>
+<text x="820" y="290" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">ReentrancyGuard</text>
+
+<!-- Libraries / Shared -->
+<rect x="20" y="360" width="960" height="60" rx="8" fill="rgba(13,148,136,0.06)" stroke="rgba(13,148,136,0.25)" stroke-width="0.5"/>
+<text x="30" y="378" fill="rgba(153,246,228,0.6)" font-size="9" font-weight="600" letter-spacing="1" font-family="IBM Plex Mono">SHARED LIBRARIES + INTERFACES</text>
+<rect x="50" y="384" width="150" height="26" rx="4" fill="rgba(13,148,136,0.12)" stroke="rgba(13,148,136,0.3)" stroke-width="0.5"/>
+<text x="125" y="401" text-anchor="middle" fill="#99F6E4" font-size="10">LoanMath.sol</text>
+<rect x="220" y="384" width="160" height="26" rx="4" fill="rgba(13,148,136,0.12)" stroke="rgba(13,148,136,0.3)" stroke-width="0.5"/>
+<text x="300" y="401" text-anchor="middle" fill="#99F6E4" font-size="10">InterestCalculator.sol</text>
+<rect x="400" y="384" width="160" height="26" rx="4" fill="rgba(13,148,136,0.12)" stroke="rgba(13,148,136,0.3)" stroke-width="0.5"/>
+<text x="480" y="401" text-anchor="middle" fill="#99F6E4" font-size="10">IBankAccount.sol</text>
+<rect x="580" y="384" width="160" height="26" rx="4" fill="rgba(13,148,136,0.12)" stroke="rgba(13,148,136,0.3)" stroke-width="0.5"/>
+<text x="660" y="401" text-anchor="middle" fill="#99F6E4" font-size="10">ILoanManager.sol</text>
+<rect x="760" y="384" width="200" height="26" rx="4" fill="rgba(13,148,136,0.12)" stroke="rgba(13,148,136,0.3)" stroke-width="0.5"/>
+<text x="860" y="401" text-anchor="middle" fill="#99F6E4" font-size="10">OZ: SafeMath, ReentrancyGuard</text>
+
+<!-- Tooling row -->
+<rect x="20" y="440" width="960" height="50" rx="8" fill="rgba(217,119,6,0.06)" stroke="rgba(217,119,6,0.2)" stroke-width="0.5"/>
+<text x="30" y="458" fill="rgba(252,211,77,0.6)" font-size="9" font-weight="600" letter-spacing="1" font-family="IBM Plex Mono">DEVELOPMENT TOOLCHAIN</text>
+<rect x="80" y="463" width="160" height="22" rx="4" fill="rgba(217,119,6,0.12)" stroke="rgba(217,119,6,0.3)" stroke-width="0.5"/>
+<text x="160" y="478" text-anchor="middle" fill="#FCD34D" font-size="10">Foundry (forge test)</text>
+<rect x="270" y="463" width="190" height="22" rx="4" fill="rgba(217,119,6,0.12)" stroke="rgba(217,119,6,0.3)" stroke-width="0.5"/>
+<text x="365" y="478" text-anchor="middle" fill="#FCD34D" font-size="10">Hardhat (deploy scripts)</text>
+<rect x="490" y="463" width="200" height="22" rx="4" fill="rgba(217,119,6,0.12)" stroke="rgba(217,119,6,0.3)" stroke-width="0.5"/>
+<text x="590" y="478" text-anchor="middle" fill="#FCD34D" font-size="10">Slither / Mythril (audit)</text>
+<rect x="720" y="463" width="220" height="22" rx="4" fill="rgba(217,119,6,0.12)" stroke="rgba(217,119,6,0.3)" stroke-width="0.5"/>
+<text x="830" y="478" text-anchor="middle" fill="#FCD34D" font-size="10">forge coverage + gas snapshot</text>
+
+<!-- Arrows from proxy to impl -->
+<line x1="160" y1="62" x2="120" y2="198" stroke="rgba(124,58,237,0.5)" stroke-width="0.5" stroke-dasharray="4 3" marker-end="url(#arr2)"/>
+<line x1="355" y1="62" x2="350" y2="198" stroke="rgba(124,58,237,0.5)" stroke-width="0.5" stroke-dasharray="4 3" marker-end="url(#arr2)"/>
+<line x1="550" y1="62" x2="585" y2="198" stroke="rgba(124,58,237,0.5)" stroke-width="0.5" stroke-dasharray="4 3" marker-end="url(#arr2)"/>
+<line x1="750" y1="62" x2="820" y2="198" stroke="rgba(124,58,237,0.5)" stroke-width="0.5" stroke-dasharray="4 3" marker-end="url(#arr2)"/>
+
+<!-- Arrows from AccessControl to impls -->
+<line x1="430" y1="150" x2="180" y2="198" stroke="rgba(220,38,38,0.4)" stroke-width="0.5" marker-end="url(#arr2)"/>
+<line x1="470" y1="150" x2="350" y2="198" stroke="rgba(220,38,38,0.4)" stroke-width="0.5" marker-end="url(#arr2)"/>
+<line x1="530" y1="150" x2="585" y2="198" stroke="rgba(220,38,38,0.4)" stroke-width="0.5" marker-end="url(#arr2)"/>
+<line x1="570" y1="150" x2="820" y2="198" stroke="rgba(220,38,38,0.4)" stroke-width="0.5" marker-end="url(#arr2)"/>
+
+<!-- Cross-contract calls -->
+<path d="M220 250 L250 250" fill="none" stroke="rgba(13,148,136,0.6)" stroke-width="0.5" marker-end="url(#arr2)"/>
+<path d="M450 250 L480 250" fill="none" stroke="rgba(13,148,136,0.6)" stroke-width="0.5" marker-end="url(#arr2)"/>
+<path d="M690 250 L720 250" fill="none" stroke="rgba(13,148,136,0.6)" stroke-width="0.5" marker-end="url(#arr2)"/>
+<text x="236" y="244" fill="rgba(153,246,228,0.7)" font-size="8">calls</text>
+<text x="466" y="244" fill="rgba(153,246,228,0.7)" font-size="8">calls</text>
+<text x="706" y="244" fill="rgba(153,246,228,0.7)" font-size="8">calls</text>
+
+<!-- Arrows to libraries -->
+<line x1="120" y1="300" x2="200" y2="358" stroke="rgba(13,148,136,0.3)" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="350" y1="300" x2="300" y2="358" stroke="rgba(13,148,136,0.3)" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="820" y1="300" x2="750" y2="358" stroke="rgba(13,148,136,0.3)" stroke-width="0.5" stroke-dasharray="3 3"/>
+</svg>
+</div>
+
+<div class="grid2">
+  <div>
+    <h3>Upgradeability Pattern</h3>
+    <div class="card">
+      <p style="margin:0">All contracts use <strong style="color:var(--blue3)">UUPS (ERC-1822)</strong> via OpenZeppelin's <code style="font-family:var(--mono);font-size:11px;color:var(--teal3)">UUPSUpgradeable</code>. The upgrade authority is gated by the <code style="font-family:var(--mono);font-size:11px;color:var(--teal3)">UPGRADER_ROLE</code>, held only by a multi-sig timelock (48h delay). Storage gaps (<code style="font-family:var(--mono);font-size:11px;color:var(--teal3)">__gap[50]</code>) prevent storage collisions across versions. Initializers replace constructors and are protected with <code style="font-family:var(--mono);font-size:11px;color:var(--teal3)">initializer</code> modifier.</p>
+    </div>
+    <h3>Safety Patterns</h3>
+    <div class="card">
+      <div class="req"><span class="req-icon">🔒</span><span class="req-text"><strong>Reentrancy:</strong> All state-changing functions use <code style="font-family:var(--mono);font-size:11px">ReentrancyGuardUpgradeable</code> and follow CEI (Checks-Effects-Interactions).</span></div>
+      <div class="req"><span class="req-icon">🔢</span><span class="req-text"><strong>Overflow:</strong> Solidity 0.8.x built-in checked arithmetic; no SafeMath needed but used for clarity.</span></div>
+      <div class="req"><span class="req-icon">🚦</span><span class="req-text"><strong>Pause:</strong> <code style="font-family:var(--mono);font-size:11px">PausableUpgradeable</code> allows emergency halt by ADMIN role. Circuit breaker on large drawdowns.</span></div>
+      <div class="req" style="margin-bottom:0"><span class="req-icon">🔑</span><span class="req-text"><strong>Access:</strong> Every external function declares a role modifier (<code style="font-family:var(--mono);font-size:11px">onlyRole(LOAN_OFFICER)</code>, etc.).</span></div>
+    </div>
+  </div>
+  <div>
+    <h3>Key Contract Events (Audit Trail)</h3>
+    <div class="card" style="font-family:var(--mono);font-size:11px;line-height:2;color:var(--teal3)">
+      AccountCreated(id, owner, kycHash, timestamp)<br>
+      AccountFrozen(id, reason, operator)<br>
+      LoanIssued(loanId, account, amount, rate)<br>
+      RepaymentRecorded(loanId, amount, balance)<br>
+      LoanSettled(loanId, timestamp)<br>
+      DrawdownExecuted(account, amount, remaining)<br>
+      CreditLimitAdjusted(account, oldLimit, newLimit)<br>
+      RoleGranted(role, account, sender)<br>
+      <span style="color:rgba(153,246,228,0.4)">// All events indexed for off-chain querying</span>
+    </div>
+    <h3>Foundry Test Coverage Requirements</h3>
+    <div class="card">
+      <div class="req"><span class="req-icon">✅</span><span class="req-text">Unit tests: 100% line coverage on core functions</span></div>
+      <div class="req"><span class="req-icon">✅</span><span class="req-text">Fuzz tests: <code style="font-family:var(--mono);font-size:11px">forge fuzz</code> on all arithmetic paths</span></div>
+      <div class="req"><span class="req-icon">✅</span><span class="req-text">Invariant tests: balance sum conservation, loan lifecycle FSM</span></div>
+      <div class="req" style="margin-bottom:0"><span class="req-icon">✅</span><span class="req-text">Integration: Hardhat fork tests against Besu devnet</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ DATA ═══════════════════════════════════════ -->
+<div id="s-data" class="section">
+<h2>03 — on-chain vs off-chain data strategy</h2>
+<p>Data sovereignty principle: only cryptographic commitments and financial state live on-chain. All PII and detailed records are off-chain with hash anchors for auditability.</p>
+
+<div class="diagram-wrap scroll-x">
+<div class="diagram-title">On-Chain vs Off-Chain Data Separation</div>
+<svg width="100%" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<!-- On-chain side -->
+<rect x="20" y="20" width="440" height="460" rx="12" fill="rgba(59,130,246,0.04)" stroke="rgba(59,130,246,0.3)" stroke-width="0.5"/>
+<text x="240" y="50" text-anchor="middle" fill="#93C5FD" font-size="14" font-weight="600" font-family="IBM Plex Mono">ON-CHAIN (Besu Ledger)</text>
+<text x="240" y="68" text-anchor="middle" fill="rgba(147,197,253,0.5)" font-size="10">Immutable · Deterministic · Auditable</text>
+
+<rect x="50" y="84" width="380" height="56" rx="6" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.3)" stroke-width="0.5"/>
+<text x="240" y="103" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="600">Account State</text>
+<text x="60" y="118" fill="rgba(147,197,253,0.7)" font-size="9">accountId (bytes32) · kycHash · status enum · createdAt</text>
+<text x="60" y="130" fill="rgba(147,197,253,0.7)" font-size="9">balance (uint256 fixed-point) · frozenUntil · roleAssignments</text>
+
+<rect x="50" y="154" width="380" height="56" rx="6" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.3)" stroke-width="0.5"/>
+<text x="240" y="173" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="600">Loan State</text>
+<text x="60" y="188" fill="rgba(147,197,253,0.7)" font-size="9">loanId · principal (uint256) · interestRate (bps) · termDays</text>
+<text x="60" y="200" fill="rgba(147,197,253,0.7)" font-size="9">status enum · repaidAmount · nextPaymentDue · collateralHash</text>
+
+<rect x="50" y="224" width="380" height="56" rx="6" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.3)" stroke-width="0.5"/>
+<text x="240" y="243" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="600">Credit Line State</text>
+<text x="60" y="258" fill="rgba(147,197,253,0.7)" font-size="9">creditLineId · limit (uint256) · utilized · availableBalance</text>
+<text x="60" y="270" fill="rgba(147,197,253,0.7)" font-size="9">expiryDate · utilizationRate · drawdownCount</text>
+
+<rect x="50" y="294" width="380" height="50" rx="6" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.3)" stroke-width="0.5"/>
+<text x="240" y="313" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="600">Transaction Proofs</text>
+<text x="60" y="328" fill="rgba(147,197,253,0.7)" font-size="9">txHash · blockNumber · merkleRoot · eventLog hash anchors</text>
+<text x="60" y="340" fill="rgba(147,197,253,0.7)" font-size="9">Immutable audit trail — deterministic replay guaranteed</text>
+
+<rect x="50" y="358" width="380" height="50" rx="6" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.3)" stroke-width="0.5"/>
+<text x="240" y="377" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="600">RBAC + Permissions</text>
+<text x="60" y="392" fill="rgba(147,197,253,0.7)" font-size="9">roleHash → address[] · permissionedAccounts</text>
+<text x="60" y="404" fill="rgba(147,197,253,0.7)" font-size="9">Besu node permissioning contract · enodeHash[]</text>
+
+<rect x="50" y="422" width="380" height="44" rx="6" fill="rgba(220,38,38,0.08)" stroke="rgba(220,38,38,0.25)" stroke-width="0.5"/>
+<text x="240" y="441" text-anchor="middle" fill="#FCA5A5" font-size="11" font-weight="600">NEVER on-chain</text>
+<text x="240" y="456" text-anchor="middle" fill="rgba(252,165,165,0.6)" font-size="9">PII · DOB · SSN/TIN · addresses · document content</text>
+
+<!-- Divider + hash anchor arrow -->
+<line x1="500" y1="160" x2="500" y2="340" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="500" y="252" text-anchor="middle" fill="rgba(255,255,255,0.25)" font-size="11" font-family="IBM Plex Mono" transform="rotate(-90,500,252)">HASH ANCHOR</text>
+<line x1="430" y1="255" x2="540" y2="255" stroke="rgba(217,119,6,0.6)" stroke-width="0.5" stroke-dasharray="4 3" marker-end="url(#arr3)" marker-start="url(#arr3)"/>
+
+<!-- Off-chain side -->
+<rect x="540" y="20" width="440" height="460" rx="12" fill="rgba(5,150,105,0.04)" stroke="rgba(5,150,105,0.3)" stroke-width="0.5"/>
+<text x="760" y="50" text-anchor="middle" fill="#6EE7B7" font-size="14" font-weight="600" font-family="IBM Plex Mono">OFF-CHAIN (Secure DB)</text>
+<text x="760" y="68" text-anchor="middle" fill="rgba(110,231,183,0.5)" font-size="10">Encrypted · GDPR compliant · Hash-anchored to chain</text>
+
+<rect x="570" y="84" width="380" height="56" rx="6" fill="rgba(5,150,105,0.1)" stroke="rgba(5,150,105,0.3)" stroke-width="0.5"/>
+<text x="760" y="103" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="600">Customer PII (PostgreSQL — encrypted)</text>
+<text x="580" y="118" fill="rgba(110,231,183,0.7)" font-size="9">fullName · DOB · address · SSN/TIN · email · phone</text>
+<text x="580" y="130" fill="rgba(110,231,183,0.7)" font-size="9">Linked to on-chain via: kycHash = SHA3(PII + salt)</text>
+
+<rect x="570" y="154" width="380" height="56" rx="6" fill="rgba(5,150,105,0.1)" stroke="rgba(5,150,105,0.3)" stroke-width="0.5"/>
+<text x="760" y="173" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="600">Loan Documentation (MongoDB)</text>
+<text x="580" y="188" fill="rgba(110,231,183,0.7)" font-size="9">application PDF · income verification · collateral docs</text>
+<text x="580" y="200" fill="rgba(110,231,183,0.7)" font-size="9">docHash anchored on-chain; IPFS CID for large files</text>
+
+<rect x="570" y="224" width="380" height="56" rx="6" fill="rgba(5,150,105,0.1)" stroke="rgba(5,150,105,0.3)" stroke-width="0.5"/>
+<text x="760" y="243" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="600">Detailed Transaction Records</text>
+<text x="580" y="258" fill="rgba(110,231,183,0.7)" font-size="9">full tx metadata · merchant · location · channel</text>
+<text x="580" y="270" fill="rgba(110,231,183,0.7)" font-size="9">Linked via: txRecordHash stored in on-chain event</text>
+
+<rect x="570" y="294" width="380" height="50" rx="6" fill="rgba(5,150,105,0.1)" stroke="rgba(5,150,105,0.3)" stroke-width="0.5"/>
+<text x="760" y="313" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="600">Analytics + Regulatory (ClickHouse)</text>
+<text x="580" y="328" fill="rgba(110,231,183,0.7)" font-size="9">risk scores · AML flags · aggregated reporting</text>
+<text x="580" y="340" fill="rgba(110,231,183,0.7)" font-size="9">Basel III / DORA compliance exports</text>
+
+<rect x="570" y="358" width="380" height="50" rx="6" fill="rgba(5,150,105,0.1)" stroke="rgba(5,150,105,0.3)" stroke-width="0.5"/>
+<text x="760" y="377" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="600">Audit Logs (Append-only)</text>
+<text x="580" y="392" fill="rgba(110,231,183,0.7)" font-size="9">every API call · operator action · system event</text>
+<text x="580" y="404" fill="rgba(110,231,183,0.7)" font-size="9">WORM storage · tamper-evident hash chain</text>
+
+<rect x="570" y="422" width="380" height="44" rx="6" fill="rgba(217,119,6,0.08)" stroke="rgba(217,119,6,0.25)" stroke-width="0.5"/>
+<text x="760" y="441" text-anchor="middle" fill="#FCD34D" font-size="11" font-weight="600">GDPR Right-to-Erasure</text>
+<text x="760" y="456" text-anchor="middle" fill="rgba(252,211,77,0.6)" font-size="9">PII deleted on request; on-chain hash remains (non-PII)</text>
+</svg>
+</div>
+
+<div class="grid3">
+  <div class="card card-blue">
+    <h3>Hash Anchor Pattern</h3>
+    <p>Off-chain records are cryptographically bound to on-chain state via SHA3 hashes stored as <code style="font-family:var(--mono);font-size:11px">bytes32</code> in contract storage. This proves a record existed at a specific block without exposing its content.</p>
+  </div>
+  <div class="card card-green">
+    <h3>GDPR Compliance</h3>
+    <p>PII never touches the immutable ledger. Erasure requests are fulfilled off-chain; the on-chain hash becomes an orphaned proof — no personal data recoverable, but the financial fact is preserved.</p>
+  </div>
+  <div class="card card-amber">
+    <h3>Deterministic Replay</h3>
+    <p>Full financial state at any block height can be reconstructed by replaying on-chain events. The off-chain database is a derived read model — if corrupted, it can be rebuilt from chain events alone.</p>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ LIFECYCLE ═══════════════════════════════════════ -->
+<div id="s-lifecycle" class="section">
+<h2>04 — transaction lifecycle</h2>
+<p>Complete flow from loan application through settlement, showing both on-chain state transitions and off-chain orchestration.</p>
+
+<div class="diagram-wrap scroll-x">
+<div class="diagram-title">Loan Issuance → Repayment → Settlement Lifecycle</div>
+<svg width="100%" viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<!-- Swimlane headers -->
+<rect x="0" y="0" width="1000" height="32" fill="rgba(255,255,255,0.03)"/>
+<rect x="0" y="0" width="200" height="32" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.2)" stroke-width="0.5"/>
+<text x="100" y="20" text-anchor="middle" fill="#93C5FD" font-size="10" font-weight="600" font-family="IBM Plex Mono">CLIENT / API</text>
+<rect x="200" y="0" width="200" height="32" fill="rgba(13,148,136,0.1)" stroke="rgba(13,148,136,0.2)" stroke-width="0.5"/>
+<text x="300" y="20" text-anchor="middle" fill="#99F6E4" font-size="10" font-weight="600" font-family="IBM Plex Mono">BACKEND SERVICES</text>
+<rect x="400" y="0" width="200" height="32" fill="rgba(217,119,6,0.1)" stroke="rgba(217,119,6,0.2)" stroke-width="0.5"/>
+<text x="500" y="20" text-anchor="middle" fill="#FCD34D" font-size="10" font-weight="600" font-family="IBM Plex Mono">ORCHESTRATOR</text>
+<rect x="600" y="0" width="200" height="32" fill="rgba(124,58,237,0.1)" stroke="rgba(124,58,237,0.2)" stroke-width="0.5"/>
+<text x="700" y="20" text-anchor="middle" fill="#C4B5FD" font-size="10" font-weight="600" font-family="IBM Plex Mono">SMART CONTRACTS</text>
+<rect x="800" y="0" width="200" height="32" fill="rgba(5,150,105,0.1)" stroke="rgba(5,150,105,0.2)" stroke-width="0.5"/>
+<text x="900" y="20" text-anchor="middle" fill="#6EE7B7" font-size="10" font-weight="600" font-family="IBM Plex Mono">OFF-CHAIN STORE</text>
+
+<!-- Swimlane lines -->
+<line x1="200" y1="32" x2="200" y2="640" stroke="rgba(255,255,255,0.06)" stroke-width="0.5"/>
+<line x1="400" y1="32" x2="400" y2="640" stroke="rgba(255,255,255,0.06)" stroke-width="0.5"/>
+<line x1="600" y1="32" x2="600" y2="640" stroke="rgba(255,255,255,0.06)" stroke-width="0.5"/>
+<line x1="800" y1="32" x2="800" y2="640" stroke="rgba(255,255,255,0.06)" stroke-width="0.5"/>
+
+<!-- Phase labels -->
+<rect x="0" y="36" width="8" height="130" rx="2" fill="rgba(59,130,246,0.5)"/>
+<text x="20" y="115" fill="rgba(147,197,253,0.8)" font-size="9" font-family="IBM Plex Mono" transform="rotate(-90,20,115)">APPLICATION</text>
+<rect x="0" y="176" width="8" height="140" rx="2" fill="rgba(13,148,136,0.5)"/>
+<text x="20" y="260" fill="rgba(153,246,228,0.8)" font-size="9" font-family="IBM Plex Mono" transform="rotate(-90,20,260)">UNDERWRITING</text>
+<rect x="0" y="326" width="8" height="110" rx="2" fill="rgba(217,119,6,0.5)"/>
+<text x="20" y="390" fill="rgba(252,211,77,0.8)" font-size="9" font-family="IBM Plex Mono" transform="rotate(-90,20,390)">ISSUANCE</text>
+<rect x="0" y="446" width="8" height="110" rx="2" fill="rgba(124,58,237,0.5)"/>
+<text x="20" y="510" fill="rgba(196,181,253,0.8)" font-size="9" font-family="IBM Plex Mono" transform="rotate(-90,20,510)">REPAYMENT</text>
+<rect x="0" y="566" width="8" height="66" rx="2" fill="rgba(5,150,105,0.5)"/>
+<text x="20" y="610" fill="rgba(110,231,183,0.8)" font-size="9" font-family="IBM Plex Mono" transform="rotate(-90,20,610)">SETTLE</text>
+
+<!-- Step boxes and arrows -->
+<!-- Step 1: Loan Application -->
+<rect x="25" y="46" width="155" height="38" rx="5" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.4)" stroke-width="0.5"/>
+<text x="103" y="62" text-anchor="middle" fill="#93C5FD" font-size="10" font-weight="500">1. Loan Application</text>
+<text x="103" y="76" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">POST /loans/apply</text>
+<line x1="180" y1="65" x2="218" y2="65" stroke="rgba(59,130,246,0.6)" stroke-width="0.5" marker-end="url(#arr4)"/>
+
+<!-- Step 2: KYC check -->
+<rect x="220" y="46" width="165" height="38" rx="5" fill="rgba(13,148,136,0.15)" stroke="rgba(13,148,136,0.4)" stroke-width="0.5"/>
+<text x="303" y="62" text-anchor="middle" fill="#99F6E4" font-size="10" font-weight="500">2. KYC Validation</text>
+<text x="303" y="76" text-anchor="middle" fill="rgba(153,246,228,0.6)" font-size="9">External KYC API call</text>
+<line x1="385" y1="65" x2="218" y2="100" stroke="rgba(13,148,136,0.5)" stroke-width="0.5" stroke-dasharray="4 3"/>
+
+<!-- Step 3: Store application -->
+<rect x="220" y="100" width="165" height="38" rx="5" fill="rgba(13,148,136,0.15)" stroke="rgba(13,148,136,0.4)" stroke-width="0.5"/>
+<text x="303" y="116" text-anchor="middle" fill="#99F6E4" font-size="10" font-weight="500">3. Store Application</text>
+<text x="303" y="130" text-anchor="middle" fill="rgba(153,246,228,0.6)" font-size="9">MongoDB + docHash</text>
+<line x1="385" y1="119" x2="820" y2="119" stroke="rgba(5,150,105,0.5)" stroke-width="0.5" marker-end="url(#arr4)"/>
+
+<!-- Step 4: Risk scoring -->
+<rect x="220" y="148" width="165" height="38" rx="5" fill="rgba(13,148,136,0.15)" stroke="rgba(13,148,136,0.4)" stroke-width="0.5"/>
+<text x="303" y="164" text-anchor="middle" fill="#99F6E4" font-size="10" font-weight="500">4. Risk Score</text>
+<text x="303" y="178" text-anchor="middle" fill="rgba(153,246,228,0.6)" font-size="9">ML model → credit score</text>
+
+<!-- Step 5: Underwriting Decision -->
+<rect x="25" y="186" width="155" height="38" rx="5" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.4)" stroke-width="0.5"/>
+<text x="103" y="202" text-anchor="middle" fill="#93C5FD" font-size="10" font-weight="500">5. Officer Review</text>
+<text x="103" y="216" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">Loan officer approves</text>
+<line x1="180" y1="205" x2="218" y2="205" stroke="rgba(59,130,246,0.6)" stroke-width="0.5" marker-end="url(#arr4)"/>
+
+<!-- Step 6: Orchestrate -->
+<rect x="420" y="186" width="165" height="38" rx="5" fill="rgba(217,119,6,0.15)" stroke="rgba(217,119,6,0.4)" stroke-width="0.5"/>
+<text x="503" y="202" text-anchor="middle" fill="#FCD34D" font-size="10" font-weight="500">6. Saga Orchestration</text>
+<text x="503" y="216" text-anchor="middle" fill="rgba(252,211,77,0.6)" font-size="9">Prepare tx bundle</text>
+<line x1="385" y1="205" x2="420" y2="205" stroke="rgba(13,148,136,0.5)" stroke-width="0.5" marker-end="url(#arr4)"/>
+<line x1="585" y1="205" x2="618" y2="205" stroke="rgba(217,119,6,0.6)" stroke-width="0.5" marker-end="url(#arr4)"/>
+
+<!-- Step 7: Fetch key -->
+<rect x="420" y="236" width="165" height="38" rx="5" fill="rgba(217,119,6,0.15)" stroke="rgba(217,119,6,0.4)" stroke-width="0.5"/>
+<text x="503" y="252" text-anchor="middle" fill="#FCD34D" font-size="10" font-weight="500">7. Key Retrieval</text>
+<text x="503" y="266" text-anchor="middle" fill="rgba(252,211,77,0.6)" font-size="9">Vault signs tx → HSM</text>
+
+<!-- Step 8: issueLoan() -->
+<rect x="620" y="186" width="165" height="88" rx="5" fill="rgba(124,58,237,0.15)" stroke="rgba(124,58,237,0.4)" stroke-width="0.5"/>
+<text x="703" y="202" text-anchor="middle" fill="#C4B5FD" font-size="10" font-weight="500">8. issueLoan()</text>
+<text x="703" y="216" text-anchor="middle" fill="rgba(196,181,253,0.6)" font-size="9">LoanManager contract</text>
+<text x="703" y="228" text-anchor="middle" fill="rgba(196,181,253,0.6)" font-size="9">→ credit(account,amt)</text>
+<text x="703" y="240" text-anchor="middle" fill="rgba(196,181,253,0.6)" font-size="9">BalanceLedger.credit()</text>
+<text x="703" y="252" text-anchor="middle" fill="rgba(196,181,253,0.6)" font-size="9">emit LoanIssued()</text>
+<text x="703" y="264" text-anchor="middle" fill="rgba(196,181,253,0.6)" font-size="9">IBFT finality (1 block)</text>
+
+<!-- Phase: Repayment -->
+<rect x="25" y="456" width="155" height="38" rx="5" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.4)" stroke-width="0.5"/>
+<text x="103" y="472" text-anchor="middle" fill="#93C5FD" font-size="10" font-weight="500">9. Repayment Init</text>
+<text x="103" y="486" text-anchor="middle" fill="rgba(147,197,253,0.6)" font-size="9">POST /loans/{id}/repay</text>
+<line x1="180" y1="475" x2="420" y2="475" stroke="rgba(59,130,246,0.5)" stroke-width="0.5" marker-end="url(#arr4)"/>
+
+<!-- Step 10: recordRepayment -->
+<rect x="420" y="456" width="165" height="38" rx="5" fill="rgba(217,119,6,0.15)" stroke="rgba(217,119,6,0.4)" stroke-width="0.5"/>
+<text x="503" y="472" text-anchor="middle" fill="#FCD34D" font-size="10" font-weight="500">10. Build Repay Tx</text>
+<text x="503" y="486" text-anchor="middle" fill="rgba(252,211,77,0.6)" font-size="9">Validate amt + schedule</text>
+<line x1="585" y1="475" x2="620" y2="475" stroke="rgba(217,119,6,0.6)" stroke-width="0.5" marker-end="url(#arr4)"/>
+
+<!-- Step 11: contract -->
+<rect x="620" y="456" width="165" height="56" rx="5" fill="rgba(124,58,237,0.15)" stroke="rgba(124,58,237,0.4)" stroke-width="0.5"/>
+<text x="703" y="472" text-anchor="middle" fill="#C4B5FD" font-size="10" font-weight="500">11. recordRepayment()</text>
+<text x="703" y="486" text-anchor="middle" fill="rgba(196,181,253,0.6)" font-size="9">Debit balance → update state</text>
+<text x="703" y="498" text-anchor="middle" fill="rgba(196,181,253,0.6)" font-size="9">emit RepaymentRecorded()</text>
+
+<!-- Step 12: event indexer -->
+<rect x="220" y="500" width="165" height="38" rx="5" fill="rgba(13,148,136,0.15)" stroke="rgba(13,148,136,0.4)" stroke-width="0.5"/>
+<text x="303" y="516" text-anchor="middle" fill="#99F6E4" font-size="10" font-weight="500">12. Event Listener</text>
+<text x="303" y="530" text-anchor="middle" fill="rgba(153,246,228,0.6)" font-size="9">Kafka → update DB</text>
+<line x1="785" y1="484" x2="385" y2="519" stroke="rgba(5,150,105,0.5)" stroke-width="0.5" marker-end="url(#arr4)"/>
+
+<!-- Phase: Settlement -->
+<rect x="420" y="576" width="165" height="50" rx="5" fill="rgba(217,119,6,0.15)" stroke="rgba(217,119,6,0.4)" stroke-width="0.5"/>
+<text x="503" y="595" text-anchor="middle" fill="#FCD34D" font-size="10" font-weight="500">13. Settlement</text>
+<text x="503" y="609" text-anchor="middle" fill="rgba(252,211,77,0.6)" font-size="9">Final repayment detected</text>
+<text x="503" y="621" text-anchor="middle" fill="rgba(252,211,77,0.6)" font-size="9">Trigger liquidate() / close</text>
+<line x1="585" y1="601" x2="620" y2="601" stroke="rgba(217,119,6,0.6)" stroke-width="0.5" marker-end="url(#arr4)"/>
+
+<rect x="620" y="576" width="165" height="50" rx="5" fill="rgba(124,58,237,0.15)" stroke="rgba(124,58,237,0.4)" stroke-width="0.5"/>
+<text x="703" y="595" text-anchor="middle" fill="#C4B5FD" font-size="10" font-weight="500">14. LoanSettled event</text>
+<text x="703" y="609" text-anchor="middle" fill="rgba(196,181,253,0.6)" font-size="9">Status → CLOSED on-chain</text>
+<text x="703" y="621" text-anchor="middle" fill="rgba(196,181,253,0.6)" font-size="9">Archive record off-chain</text>
+<line x1="785" y1="601" x2="820" y2="601" stroke="rgba(5,150,105,0.5)" stroke-width="0.5" marker-end="url(#arr4)"/>
+
+<rect x="820" y="576" width="165" height="50" rx="5" fill="rgba(5,150,105,0.15)" stroke="rgba(5,150,105,0.4)" stroke-width="0.5"/>
+<text x="903" y="595" text-anchor="middle" fill="#6EE7B7" font-size="10" font-weight="500">15. Archive + Report</text>
+<text x="903" y="609" text-anchor="middle" fill="rgba(110,231,183,0.6)" font-size="9">ClickHouse analytics</text>
+<text x="903" y="621" text-anchor="middle" fill="rgba(110,231,183,0.6)" font-size="9">Regulatory export</text>
+
+<!-- event store right side - issuance -->
+<rect x="820" y="186" width="165" height="88" rx="5" fill="rgba(5,150,105,0.15)" stroke="rgba(5,150,105,0.4)" stroke-width="0.5"/>
+<text x="903" y="202" text-anchor="middle" fill="#6EE7B7" font-size="10" font-weight="500">Event → DB Sync</text>
+<text x="903" y="216" text-anchor="middle" fill="rgba(110,231,183,0.6)" font-size="9">Kafka consumer</text>
+<text x="903" y="228" text-anchor="middle" fill="rgba(110,231,183,0.6)" font-size="9">→ update PostgreSQL</text>
+<text x="903" y="240" text-anchor="middle" fill="rgba(110,231,183,0.6)" font-size="9">→ notify customer</text>
+<text x="903" y="252" text-anchor="middle" fill="rgba(110,231,183,0.6)" font-size="9">→ AML check</text>
+<text x="903" y="264" text-anchor="middle" fill="rgba(110,231,183,0.6)" font-size="9">→ audit log write</text>
+<line x1="785" y1="230" x2="820" y2="230" stroke="rgba(5,150,105,0.6)" stroke-width="0.5" marker-end="url(#arr4)"/>
+
+<!-- Phase step connect lines -->
+<line x1="385" y1="205" x2="420" y2="252" stroke="rgba(217,119,6,0.4)" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="302" y1="186" x2="302" y2="148" stroke="rgba(13,148,136,0.4)" stroke-width="0.5" stroke-dasharray="3 3" marker-end="url(#arr4)"/>
+
+<!-- Phase dividers -->
+<line x1="0" y1="176" x2="1000" y2="176" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="6 6"/>
+<line x1="0" y1="326" x2="1000" y2="326" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="6 6"/>
+<line x1="0" y1="446" x2="1000" y2="446" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="6 6"/>
+<line x1="0" y1="566" x2="1000" y2="566" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="6 6"/>
+</svg>
+</div>
+
+<div class="grid2">
+  <div class="card card-amber">
+    <h3>Saga Pattern for Atomicity</h3>
+    <p>Since cross-service operations span on-chain and off-chain, the Transaction Orchestrator implements the Saga pattern with compensating transactions. If the Besu transaction fails, the off-chain PostgreSQL write is rolled back via a compensation event on the Kafka bus.</p>
+  </div>
+  <div class="card card-teal">
+    <h3>IBFT Finality Guarantee</h3>
+    <p>Unlike PoW chains with probabilistic finality, IBFT 2.0 provides immediate deterministic finality at block N. Backends can confirm a loan issuance as final upon 1-block confirmation, enabling real-time customer notification without waiting for additional confirmations.</p>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ BACKEND ═══════════════════════════════════════ -->
+<div id="s-backend" class="section">
+<h2>05 — backend services architecture</h2>
+
+<div class="grid2">
+  <div>
+    <h3>Service Decomposition</h3>
+    <div class="tl">
+      <div class="tl-item tl-blue">
+        <div class="tl-label">Account Service (Python/FastAPI)</div>
+        <p>Manages account lifecycle: creation, KYC linking, status management. Calls KYC third-party (Onfido/Jumio). Writes <code style="font-family:var(--mono);font-size:11px">kycHash</code> to AccountRegistry contract via web3.py. Off-chain PII in PostgreSQL with column-level encryption (pgcrypto).</p>
+      </div>
+      <div class="tl-item tl-teal">
+        <div class="tl-label">Loan Service (Python/FastAPI)</div>
+        <p>Loan origination, underwriting workflow, repayment scheduling. Calls Risk Engine for credit score. Orchestrates multi-step issuance via Saga. Interfaces with LoanManager.sol. Stores detailed application docs in MongoDB with IPFS CID references.</p>
+      </div>
+      <div class="tl-item tl-amber">
+        <div class="tl-label">Blockchain Bridge (Node.js/ethers.js)</div>
+        <p>Bidirectional sync: submits signed transactions to Besu JSON-RPC and listens to contract events via WebSocket. Publishes decoded events to Kafka topics. Implements retry/replay logic with exponential backoff. Maintains nonce management with Redis.</p>
+      </div>
+      <div class="tl-item tl-purple">
+        <div class="tl-label">Key Management Service (Go)</div>
+        <p>Wraps HashiCorp Vault Transit Secrets Engine. Manages EOA key derivation per account, HSM signing for high-value transactions. Vault policies enforce least-privilege access. Keys never leave HSM for amounts above configurable threshold.</p>
+      </div>
+      <div class="tl-item tl-green">
+        <div class="tl-label">Compliance Service (Python)</div>
+        <p>AML screening (OFAC, PEP lists), transaction monitoring, regulatory report generation. Reads The Graph subgraph for on-chain data aggregation. Writes to ClickHouse for Basel III / DORA reporting. Integrates with SWIFT gpi for correspondent banking.</p>
+      </div>
+      <div class="tl-item tl-red" style="margin-bottom:0">
+        <div class="tl-label">Risk + Scoring Engine (Python/ML)</div>
+        <p>Credit scoring models (XGBoost/LightGBM) using on-chain repayment history + off-chain financials. Model versioning via MLflow. Score decisions written back to MongoDB and optionally anchored on-chain for audit. Fraud detection using Isolation Forest.</p>
+      </div>
+    </div>
+  </div>
+  <div>
+    <h3>Infrastructure & Deployment</h3>
+    <div class="card card-blue" style="margin-bottom:10px">
+      <div style="font-size:12px;font-weight:600;font-family:var(--mono);color:var(--blue3);margin-bottom:8px">Container Orchestration</div>
+      <div class="layer" style="border:none;margin:0">
+        <div class="layer-body" style="padding:0;gap:6px">
+          <span class="chip chip-blue">Kubernetes (EKS/GKE)</span>
+          <span class="chip chip-blue">Helm charts per service</span>
+          <span class="chip chip-blue">Istio service mesh</span>
+          <span class="chip chip-blue">HPA autoscaling</span>
+          <span class="chip chip-blue">PodDisruptionBudget</span>
+        </div>
+      </div>
+    </div>
+    <div class="card card-teal" style="margin-bottom:10px">
+      <div style="font-size:12px;font-weight:600;font-family:var(--mono);color:var(--teal3);margin-bottom:8px">Besu Node Infrastructure</div>
+      <div class="layer" style="border:none;margin:0">
+        <div class="layer-body" style="padding:0;gap:6px">
+          <span class="chip chip-teal">4 validator nodes (IBFT)</span>
+          <span class="chip chip-teal">2 RPC-only nodes</span>
+          <span class="chip chip-teal">1 archive node</span>
+          <span class="chip chip-teal">Tessera (privacy)</span>
+          <span class="chip chip-teal">JSON-RPC + WS</span>
+        </div>
+      </div>
+    </div>
+    <div class="card card-amber" style="margin-bottom:10px">
+      <div style="font-size:12px;font-weight:600;font-family:var(--mono);color:var(--amber3);margin-bottom:8px">Observability Stack</div>
+      <div class="layer" style="border:none;margin:0">
+        <div class="layer-body" style="padding:0;gap:6px">
+          <span class="chip chip-amber">Prometheus + Grafana</span>
+          <span class="chip chip-amber">Jaeger tracing</span>
+          <span class="chip chip-amber">ELK Stack (logs)</span>
+          <span class="chip chip-amber">PagerDuty alerts</span>
+          <span class="chip chip-amber">Besu metrics</span>
+        </div>
+      </div>
+    </div>
+    <div class="card card-purple" style="margin-bottom:10px">
+      <div style="font-size:12px;font-weight:600;font-family:var(--mono);color:var(--purple3);margin-bottom:8px">CI/CD Pipeline</div>
+      <div class="layer" style="border:none;margin:0">
+        <div class="layer-body" style="padding:0;gap:6px">
+          <span class="chip chip-purple">GitHub Actions</span>
+          <span class="chip chip-purple">forge test (pre-merge)</span>
+          <span class="chip chip-purple">Hardhat deploy scripts</span>
+          <span class="chip chip-purple">Slither static analysis</span>
+          <span class="chip chip-purple">ArgoCD GitOps</span>
+        </div>
+      </div>
+    </div>
+    <div class="card card-green">
+      <div style="font-size:12px;font-weight:600;font-family:var(--mono);color:var(--green3);margin-bottom:8px">High Availability</div>
+      <p style="margin:0">All services deployed with minimum 3 replicas across availability zones. Besu validators distributed across AZs — network remains live with 1 validator down (BFT f = (n-1)/3). Database primary in one AZ, hot standby in second, read replicas in third. RTO &lt; 5 min, RPO &lt; 30s.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ SECURITY ═══════════════════════════════════════ -->
+<div id="s-security" class="section">
+<h2>06 — security, compliance & non-functional requirements</h2>
+<div class="nfr">
+  <div class="nfr-item" style="border-color:rgba(220,38,38,0.3)">
+    <div class="nfr-title" style="color:var(--red3)">🔒 Role-Based Access Control</div>
+    <div class="nfr-row"><div class="dot dot-red"></div><span>On-chain: <code style="font-family:var(--mono);font-size:11px">ADMIN, LOAN_OFFICER, COMPLIANCE, AUDITOR, SYSTEM</code> roles via OZ AccessControl</span></div>
+    <div class="nfr-row"><div class="dot dot-red"></div><span>API gateway: JWT scopes map to contract roles; verified by Auth Service</span></div>
+    <div class="nfr-row"><div class="dot dot-red"></div><span>Multi-sig timelock for ADMIN role changes (48h delay)</span></div>
+    <div class="nfr-row"><div class="dot dot-red"></div><span>Besu node permissioning — only whitelisted enodes join network</span></div>
+  </div>
+  <div class="nfr-item" style="border-color:rgba(220,38,38,0.3)">
+    <div class="nfr-title" style="color:var(--red3)">🔑 Key Management</div>
+    <div class="nfr-row"><div class="dot dot-red"></div><span>HashiCorp Vault Transit Secrets Engine for signing key management</span></div>
+    <div class="nfr-row"><div class="dot dot-red"></div><span>AWS CloudHSM / Azure Dedicated HSM for amounts above threshold</span></div>
+    <div class="nfr-row"><div class="dot dot-red"></div><span>BIP-44 HD wallet derivation per customer account</span></div>
+    <div class="nfr-row"><div class="dot dot-red"></div><span>Key rotation policy: 90-day automatic rotation for operational keys</span></div>
+  </div>
+  <div class="nfr-item" style="border-color:rgba(217,119,6,0.3)">
+    <div class="nfr-title" style="color:var(--amber3)">📋 Compliance</div>
+    <div class="nfr-row"><div class="dot dot-amber"></div><span>AML/KYC: OFAC, PEP screening via Refinitiv/ComplyAdvantage</span></div>
+    <div class="nfr-row"><div class="dot dot-amber"></div><span>GDPR: PII segregated off-chain; erasure does not remove on-chain hash</span></div>
+    <div class="nfr-row"><div class="dot dot-amber"></div><span>Basel III capital adequacy reporting via ClickHouse data warehouse</span></div>
+    <div class="nfr-row"><div class="dot dot-amber"></div><span>DORA (EU) operational resilience: incident reporting + RTO/RPO targets</span></div>
+  </div>
+  <div class="nfr-item" style="border-color:rgba(217,119,6,0.3)">
+    <div class="nfr-title" style="color:var(--amber3)">📊 Auditability</div>
+    <div class="nfr-row"><div class="dot dot-amber"></div><span>Immutable on-chain event log — every state change emits indexed event</span></div>
+    <div class="nfr-row"><div class="dot dot-amber"></div><span>Off-chain WORM audit log (S3 Object Lock) for all API and operator actions</span></div>
+    <div class="nfr-row"><div class="dot dot-amber"></div><span>Deterministic financial state replay: archive node enables block-by-block reconstruction</span></div>
+    <div class="nfr-row"><div class="dot dot-amber"></div><span>The Graph subgraph provides query-optimized view of all on-chain events</span></div>
+  </div>
+  <div class="nfr-item" style="border-color:rgba(59,130,246,0.3)">
+    <div class="nfr-title" style="color:var(--blue3)">⚡ Scalability</div>
+    <div class="nfr-row"><div class="dot dot-blue"></div><span>Besu IBFT 2.0: ~1,000–5,000 TPS (permissioned, no mining overhead)</span></div>
+    <div class="nfr-row"><div class="dot dot-blue"></div><span>Backend services: Kubernetes HPA scales at 70% CPU; 3–50 replicas</span></div>
+    <div class="nfr-row"><div class="dot dot-blue"></div><span>Kafka: 100+ partition topics for parallel event processing</span></div>
+    <div class="nfr-row"><div class="dot dot-blue"></div><span>Read path: off-chain database + Redis cache for high-throughput queries</span></div>
+  </div>
+  <div class="nfr-item" style="border-color:rgba(5,150,105,0.3)">
+    <div class="nfr-title" style="color:var(--green3)">🛡️ Smart Contract Safety</div>
+    <div class="nfr-row"><div class="dot dot-green"></div><span>Reentrancy: ReentrancyGuard + CEI pattern on all state-changing functions</span></div>
+    <div class="nfr-row"><div class="dot dot-green"></div><span>Overflow: Solidity 0.8.x built-in; custom fixed-point math library</span></div>
+    <div class="nfr-row"><div class="dot dot-green"></div><span>Pause: emergency stop via PausableUpgradeable; circuit breaker on large txs</span></div>
+    <div class="nfr-row"><div class="dot dot-green"></div><span>Audit: Slither + Mythril automated; mandatory third-party audit before mainnet</span></div>
+  </div>
+</div>
+
+<hr class="divider">
+<h3>Network Security</h3>
+<div class="grid3">
+  <div class="card">
+    <div style="font-size:12px;font-weight:600;font-family:var(--mono);color:var(--blue3);margin-bottom:6px">Transport</div>
+    <p style="margin:0;font-size:12px">TLS 1.3 on all external endpoints. mTLS between internal services via Istio service mesh. Besu P2P uses TLS with certificate pinning. JSON-RPC only accessible within cluster.</p>
+  </div>
+  <div class="card">
+    <div style="font-size:12px;font-weight:600;font-family:var(--mono);color:var(--teal3);margin-bottom:6px">Network Segmentation</div>
+    <p style="margin:0;font-size:12px">Besu nodes in private subnet, no public exposure. API gateway in DMZ. Database tier in separate VPC. WAF in front of all public endpoints. DDoS protection via Cloudflare.</p>
+  </div>
+  <div class="card">
+    <div style="font-size:12px;font-weight:600;font-family:var(--mono);color:var(--amber3);margin-bottom:6px">Secrets Management</div>
+    <p style="margin:0;font-size:12px">No secrets in source code or environment variables. All secrets via Vault Agent injector sidecar. Vault namespaces isolate service secrets. Dynamic credentials for all DB connections.</p>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ STACK ═══════════════════════════════════════ -->
+<div id="s-stack" class="section">
+<h2>07 — technology stack justification</h2>
+<div class="scroll-x">
+<table class="stk">
+<thead><tr><th>Layer</th><th>Technology</th><th>Justification</th><th>Alternatives Considered</th></tr></thead>
+<tbody>
+<tr><td>Blockchain</td><td><span class="badge badge-blue">Hyperledger Besu</span></td><td>Enterprise EVM, IBFT/QBFT BFT consensus, Java-based (enterprise support), Tessera privacy, permissioning built-in</td><td>Quorum (deprecated), Fabric (non-EVM), Ethereum mainnet (public, not compliant)</td></tr>
+<tr><td>Smart Contracts</td><td><span class="badge badge-teal">Solidity 0.8.x</span></td><td>Industry standard, built-in overflow protection, rich ecosystem, EVM-native, audit tooling maturity</td><td>Vyper (limited tooling), Rust/WASM (not EVM-compatible)</td></tr>
+<tr><td>Contract Dev</td><td><span class="badge badge-amber">Foundry (forge)</span></td><td>Native Solidity tests, fastest compilation, fuzzing, invariant testing, gas snapshots, no JS dependency</td><td>Hardhat (used for deployment), Brownie (deprecated)</td></tr>
+<tr><td>Deployment</td><td><span class="badge badge-purple">Hardhat</span></td><td>Rich plugin ecosystem, deployment scripts, network config, Hardhat Ignition for idempotent deploys</td><td>Truffle (deprecated), raw ethers.js scripts</td></tr>
+<tr><td>Upgradeability</td><td><span class="badge badge-blue">OpenZeppelin UUPS</span></td><td>Industry-standard upgrade pattern, battle-tested, storage collision-safe, audited by Trail of Bits</td><td>Transparent proxy (more gas), Diamond/EIP-2535 (complexity)</td></tr>
+<tr><td>Backend API</td><td><span class="badge badge-teal">Python / FastAPI</span></td><td>Async-native, type hints, OpenAPI auto-gen, excellent ML/data ecosystem, web3.py integration</td><td>Node.js Express (chosen for Bridge service), Go (KMS service)</td></tr>
+<tr><td>Chain Bridge</td><td><span class="badge badge-amber">Node.js + ethers.js</span></td><td>Mature Ethereum library, event streaming, robust nonce management, async I/O for high-throughput event handling</td><td>web3.py (bridge), Go-ethereum (lower-level)</td></tr>
+<tr><td>Message Bus</td><td><span class="badge badge-purple">Apache Kafka</span></td><td>High-throughput event streaming, persistent log, exactly-once semantics, consumer groups for parallel processing</td><td>RabbitMQ (AMQP, less scalable), AWS SQS/SNS (vendor lock-in)</td></tr>
+<tr><td>Primary DB</td><td><span class="badge badge-blue">PostgreSQL</span></td><td>ACID compliance, pgcrypto for column encryption, row-level security, mature partitioning, robust JSONB</td><td>MySQL (weaker JSONB), CockroachDB (distributed, complex)</td></tr>
+<tr><td>Document DB</td><td><span class="badge badge-green">MongoDB</span></td><td>Flexible schema for loan documents, GridFS for large files, change streams, Atlas encryption at rest</td><td>PostgreSQL JSONB (sufficient for simple cases)</td></tr>
+<tr><td>Analytics</td><td><span class="badge badge-red">ClickHouse</span></td><td>Column-store, 10-100x faster than PostgreSQL for aggregations, regulatory reporting, time-series queries</td><td>BigQuery (vendor lock-in), Redshift (cost)</td></tr>
+<tr><td>Cache</td><td><span class="badge badge-teal">Redis (Cluster)</span></td><td>Sub-ms latency, pub/sub, distributed locks, sorted sets for rate limiting, nonce tracking</td><td>Memcached (no persistence), Hazelcast (JVM)</td></tr>
+<tr><td>Key Mgmt</td><td><span class="badge badge-amber">HashiCorp Vault + HSM</span></td><td>Transit Engine for signing, dynamic secrets, PKI, audit logs, policy-as-code, cloud-agnostic</td><td>AWS KMS (vendor lock-in), Azure Key Vault</td></tr>
+<tr><td>Indexing</td><td><span class="badge badge-purple">The Graph</span></td><td>GraphQL-based on-chain event indexing, subgraph versioning, IPFS-stored schemas, no custom indexer code</td><td>Custom Kafka consumer (more control), Moralis (SaaS)</td></tr>
+<tr><td>Container</td><td><span class="badge badge-blue">Kubernetes + Istio</span></td><td>mTLS by default, traffic policies, circuit breaking, canary deployments, observability via Envoy sidecar</td><td>Nomad (simpler), ECS (AWS only)</td></tr>
+<tr><td>Security</td><td><span class="badge badge-red">Slither + Mythril</span></td><td>Slither: fast static analysis, Mythril: symbolic execution for vulnerability detection. Both integrate into CI</td><td>MythX (cloud-only), Echidna (complementary fuzzer)</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ COMPARE ═══════════════════════════════════════ -->
+<div id="s-compare" class="section">
+<h2>08 — MVP vs future-state comparison</h2>
+<div class="scroll-x">
+<table class="cmp">
+<thead><tr><th style="width:200px">Capability</th><th>MVP (Months 1–6)</th><th>Future State (Months 7–18+)</th></tr></thead>
+<tbody>
+<tr>
+  <td>Smart Contracts</td>
+  <td>AccountRegistry, LoanManager, CreditLineVault, BalanceLedger — monolithic but modular. Single proxy per contract. Fixed interest rate model.</td>
+  <td>Diamond pattern (EIP-2535) for facet-based modularity. Dynamic interest models. Cross-chain bridge contracts. Settlement automation contracts.</td>
+</tr>
+<tr>
+  <td>Credit Risk</td>
+  <td>Static credit score from external bureau. Manual underwriting by loan officer. Fixed limits set by admin.</td>
+  <td>ML-based real-time credit scoring using on-chain repayment history + off-chain financials. Automated underwriting for standard loans. Dynamic limit adjustment triggered by risk events.</td>
+</tr>
+<tr>
+  <td>Multi-tenancy</td>
+  <td>Single bank instance. One Besu network with one set of contracts.</td>
+  <td>Multi-bank consortium: Tessera privacy groups per bank pair. Namespace isolation in Kubernetes. Per-tenant sub-schemas in PostgreSQL. Consortium governance contract for shared rule changes.</td>
+</tr>
+<tr>
+  <td>KYC/AML</td>
+  <td>Single KYC provider integration (Onfido). Basic OFAC screening. Manual AML review queue.</td>
+  <td>Multi-provider KYC with fallback (Onfido + Jumio + Socure). Real-time transaction monitoring (NICE Actimize). Behavioral analytics for fraud. Cross-bank AML information sharing via privacy-preserving techniques.</td>
+</tr>
+<tr>
+  <td>Payments</td>
+  <td>Internal transfers only (on-chain BalanceLedger). Manual external disbursement.</td>
+  <td>SWIFT gpi integration. ACH/SEPA settlement via payment rails. ISO 20022 message format. Real-time gross settlement (RTGS) anchoring on-chain proofs.</td>
+</tr>
+<tr>
+  <td>Settlement</td>
+  <td>Manual trigger by operator. Batch end-of-day reconciliation.</td>
+  <td>Automated settlement contracts triggered by oracle price feeds (Chainlink). Intraday netting with atomic swap settlement. Cross-bank DVP (Delivery vs Payment) on-chain.</td>
+</tr>
+<tr>
+  <td>High Availability</td>
+  <td>3 replicas per service. Single region. 4 Besu validators. RTO &lt;30min.</td>
+  <td>Active-active multi-region (2+ regions). Geo-distributed Besu validator set (4+ validators per region). Active-passive DR with RTO &lt;5min, RPO &lt;30s. Chaos engineering (Chaos Monkey).</td>
+</tr>
+<tr>
+  <td>Scalability</td>
+  <td>~100 TPS sustained. Single Kafka cluster. Vertical scaling for DBs.</td>
+  <td>5,000+ TPS via QBFT with optimized block gas limits. Multi-cluster Kafka with MirrorMaker2. CockroachDB for global horizontal scale. Sharded subgraph indexing.</td>
+</tr>
+<tr>
+  <td>Regulatory Reporting</td>
+  <td>Manual CSV exports. Basic audit log. GDPR erasure workflow.</td>
+  <td>Automated Basel III / DORA reporting. Real-time regulatory dashboard. Machine-readable reports (XBRL). MAS/FCA/OCC regulator portals. Automated FINCEN SAR filing.</td>
+</tr>
+<tr>
+  <td>Observability</td>
+  <td>Basic Prometheus/Grafana. Application logs. Manual alerting.</td>
+  <td>Full distributed tracing (Jaeger) across services and Besu. AIOps anomaly detection. Predictive autoscaling. SLO/SLI dashboards. Business-level KPI streaming.</td>
+</tr>
+<tr>
+  <td>Contract Upgrades</td>
+  <td>UUPS per contract. Manual timelock. Single multisig (3/5).</td>
+  <td>DAO-style governance for contract upgrades. On-chain proposal/vote/execute lifecycle. Gnosis Safe with institutional signers. Automated security scan gate before upgrade execution.</td>
+</tr>
+<tr>
+  <td>Developer Experience</td>
+  <td>Foundry unit/fuzz tests. Hardhat deploy. Manual Slither runs.</td>
+  <td>Full CI pipeline with Foundry + Slither + Mythril + Echidna + formal verification (Certora). Staging environment mirroring prod Besu network. SDK generation from ABIs. Self-service testnet for partners.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<hr class="divider">
+<h3>MVP Architecture Principles</h3>
+<div class="grid2">
+  <div class="card card-blue">
+    <p style="margin:0">The MVP deliberately chooses simplicity over sophistication: single-region deployment, monolithic-but-modular contracts, manual operator steps for edge cases, and external KYC/AML providers rather than custom ML. The goal is a <strong style="color:var(--blue3)">working, auditable, secure system</strong> with clear upgrade paths — not a perfect one. Every architectural decision in MVP has a documented migration path to Future State.</p>
+  </div>
+  <div class="card card-teal">
+    <p style="margin:0">The UUPS upgrade pattern and modular service boundaries ensure that Future State features can be added <strong style="color:var(--teal3)">incrementally without system-wide downtime or re-architecting</strong>. Contract storage layouts are designed with <code style="font-family:var(--mono);font-size:11px">__gap</code> arrays from day one. Service interfaces are versioned from the first API release (v1).</p>
+  </div>
+</div>
+</div>
+
+</div><!-- end wrap -->
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
